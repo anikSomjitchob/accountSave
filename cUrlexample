@@ -1,0 +1,42 @@
+create data
+curl -X POST http://localhost:8080/api/persons \
+-H "Content-Type: application/json" \
+-d '{
+  "first_name": "John",
+  "last_name": "Doe",
+  "address": "123 Main St",
+  "birth_date": "1990-01-01"
+}'
+
+response
+{
+  "id": 1
+}
+
+get data by id
+curl http://localhost:8080/api/persons/1
+
+response
+{
+  "id": 1,
+  "first_name": "John",
+  "last_name": "Doe",
+  "address": "123 Main St",
+  "birth_date": "1990-01-01T00:00:00Z",
+  "age": 34
+}
+
+get data list
+curl http://localhost:8080/api/persons
+
+response
+[
+    {
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Doe",
+        "address": "123 St",
+        "birth_date": "1990-01-01T00:00:00Z",
+        "age": 35
+    }
+]
